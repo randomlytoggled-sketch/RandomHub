@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random Hub</title>
+  <meta name="description" content="Your essential gateway for unblocked proxy networks and web games. Velaris Update 1.6." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#030508" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Random Hub" />
+  <meta property="og:description" content="Forged in starlight. Your essential gateway for unblocked proxy networks and web games." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: #030508; }
+    #root { height: 100%; }
+
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(56,189,248,0.2); border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(56,189,248,0.4); }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .pulse { animation: pulse-dot 2s ease-in-out infinite; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeInUp 0.3s ease forwards; }
+
+    .glass-nav {
+      background: rgba(10,15,26,0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .glass-card {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .modal-backdrop {
+      background: radial-gradient(circle at 50% 50%, rgba(56,189,248,0.25) 0%, rgba(3,5,8,0.88) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .card-border { border-color: rgba(255,255,255,0.08); }
+    .card-hover:hover { border-color: rgba(56,189,248,0.3); }
+
+    input::placeholder { color: rgba(255,255,255,0.2); }
+    input:focus { outline: none; }
+    select option { background: #0f172a; color: white; }
+
+    .link-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 12px; border-radius: 12px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      text-decoration: none; font-size: 11px;
+      color: rgba(255,255,255,0.7);
+      transition: all 0.2s;
+    }
+    .link-row:hover { border-color: rgba(56,189,248,0.2); color: white; }
+
+    .cat-pill {
+      padding: 6px 18px; border-radius: 999px; font-size: 11px;
+      font-weight: 600; transition: all 0.2s; cursor: pointer; border: 1px solid;
+    }
+    .cat-pill.active {
+      background: rgba(56,189,248,0.2);
+      border-color: rgba(56,189,248,0.4);
+      color: #7dd3fc;
+      box-shadow: 0 0 12px rgba(56,189,248,0.25);
+    }
+    .cat-pill:not(.active) {
+      border-color: rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.6);
+      background: transparent;
+    }
+    .cat-pill:not(.active):hover { background: rgba(255,255,255,0.05); color: white; }
+
+    .nav-btn {
+      padding: 6px 14px; border-radius: 999px; font-size: 11px;
+      font-weight: 500; color: rgba(255,255,255,0.7);
+      transition: all 0.2s; background: none; border: none; cursor: pointer;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .nav-btn:hover { color: white; }
+
+    .page-overlay {
+      position: fixed; inset: 0; z-index: 40;
+      background: #030508;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+
+    .item-card {
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 20px;
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(12px);
+      transition: border-color 0.3s;
+      display: flex; flex-direction: column;
+    }
+    .item-card:hover { border-color: rgba(56,189,248,0.3); }
+    .item-card h3 { transition: color 0.2s; }
+    .item-card:hover h3 { color: #38bdf8; }
+
+    .links-scroll { max-height: 144px; overflow-y: auto; padding-right: 4px; }
+
+    .modal-box {
+      background: rgba(10,15,26,0.92);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .form-input {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: white; border-radius: 12px;
+      padding: 10px 14px; width: 100%;
+      font-size: 13px; font-family: inherit;
+    }
+    .form-input:focus { border-color: rgba(56,189,248,0.3); }
+
+    .btn-white {
+      background: white; color: black; border: none;
+      border-radius: 12px; padding: 10px;
+      font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: all 0.2s;
+      width: 100%;
+    }
+    .btn-white:hover { background: rgba(255,255,255,0.9); }
+
+    .section-divider {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+    }
+
+    .embed-modal-wrap {
+      background: #030508;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column;
+      height: 75vh; width: 100%;
+    }
+    .embed-modal-wrap.fullscreen {
+      position: fixed; inset: 0; z-index: 60;
+      border-radius: 0; border: none;
+      height: 100vh; width: 100vw;
+    }
+
+    .esc-progress {
+      position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+      z-index: 70;
+      background: rgba(0,0,0,0.8);
+      border: 1px solid rgba(56,189,248,0.4);
+      color: white; padding: 8px 16px; border-radius: 999px;
+      font-size: 11px; display: flex; align-items: center; gap: 8px;
+    }
+    .esc-bar-track { width: 64px; height: 6px; background: rgba(255,255,255,0.2); border-radius: 3px; overflow: hidden; }
+    .esc-bar-fill  { height: 100%; background: #38bdf8; transition: width 0.1s; border-radius: 3px; }
+
+    .chat-disabled {
+      opacity: 0.4; cursor: not-allowed;
+    }
+    .error-box {
+      background: rgba(239,68,68,0.1);
+      border: 1px solid rgba(239,68,68,0.3);
+      color: #fca5a5; border-radius: 12px;
+      padding: 10px 12px; font-size: 12px;
+      display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-cards { grid-template-columns: 1fr !important; }
+      .sm-col3 { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- React + ReactDOM via CDN -->
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+
+<script>
+const { useState, useMemo, useEffect, useRef, useCallback, createElement: h, Fragment } = React;
+
+// ── Theme Tokens ──────────────────────────────────────────────────────────────
+const V = {
+  bg: "#030508",
+  cardBg: "rgba(255,255,255,0.03)",
+  cardBorder: "rgba(255,255,255,0.08)",
+  accentCyan: "#38bdf8",
+  glassNavBg: "rgba(10,15,26,0.65)",
+};
+
+// ── Icon helper (Lucide UMD) ──────────────────────────────────────────────────
+function Icon({ name, size = 14, className = "", style = {} }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (ref.current && window.lucide) {
+      ref.current.innerHTML = "";
+      const svg = window.lucide.createElement(name);
+      if (svg) {
+        svg.setAttribute("width", size);
+        svg.setAttribute("height", size);
+        svg.setAttribute("stroke-width", "1.8");
+        ref.current.appendChild(svg);
+      }
+    }
+  }, [name, size]);
+  return h("span", { ref, className, style, "aria-hidden": true });
+}
+
+// ── Data ──────────────────────────────────────────────────────────────────────
+const ALL_ITEMS = [
+  // PROXIES
+  {
+    id: 106, name: "Overcloaked Proxy", category: "Proxies", embeddable: true,
+    description: "High-speed, multi-domain bypass proxy for unblocking network filters.",
+    links: [
+      { url: "https://learning.literature.library.lecture.chemistry.potomacriversafetycommittee.org/", label: "Mirror 1" },
+      { url: "https://assignment.seminar.technology.engineering.history.joaopinho.adv.br/", label: "Mirror 2" },
+      { url: "https://biology.engineering.chemistry.student.math.real3m.com/", label: "Mirror 3" },
+      { url: "https://grammar.math.student.programming.biology.lupusmateria.com/", label: "Mirror 4" },
+      { url: "https://grammar.programming.seminar.computer.calculus.potomacriversafetycommittee.org/", label: "Mirror 5" },
+      { url: "https://grammar.reading.lecture.engineering.drama.tokeslaszlo.eu/", label: "Mirror 6" },
+      { url: "https://art.homework.technology.science.project.real3m.com/", label: "Mirror 7" },
+      { url: "https://assignment.drama.computer.learning.algebra.potomacriversafetycommittee.org/", label: "Mirror 8" },
+    ]
+  },
+  {
+    id: 107, name: "Cherri Browser", category: "Proxies", embeddable: true,
+    description: "Fast web browser proxy solution for accessing restricted web domains.",
+    links: [{ url: "https://christianity-rocks.cfd/", label: "Primary" }]
+  },
+  {
+    id: 108, name: "IMP v2", category: "Proxies", embeddable: true,
+    description: "CDN-backed proxy infrastructure optimized for high speeds and stability.",
+    links: [{ url: "https://ixl-english.b-cdn.net/", label: "Primary" }]
+  },
+  {
+    id: 109, name: "Turfed Links", category: "Proxies", embeddable: true,
+    description: "Multi-endpoint web proxy mirrors for bypass fallback.",
+    links: [
+      { url: "https://snoopy.pagostepeapulco.gob.mx/", label: "Mirror 1" },
+      { url: "https://brew.120v.ac/", label: "Mirror 2" },
+      { url: "https://jwaoe-edu.europroblem.com/", label: "Mirror 3" }
+    ]
+  },
+  {
+    id: 101, name: "Cheesy Proxy", category: "Proxies", embeddable: true,
+    description: "Fast, reliable proxy service for bypassing web restrictions seamlessly.",
+    links: [{ url: "https://cheesy.vip/", label: "Primary" }]
+  },
+  {
+    id: 102, name: "Sparks Proxy", category: "Proxies", embeddable: true,
+    description: "High-speed web proxy designed for optimal bypass and smooth browsing.",
+    links: [{ url: "https://thismakeyoulearnsomuchomg.prixtonltd.com/", label: "Primary" }]
+  },
+  {
+    id: 103, name: "Mizu Proxy Links", category: "Proxies", embeddable: true,
+    description: "Extensive collection of Mizu mirror endpoints for high uptime.",
+    links: [
+      { url: "https://exam.startechcomputacion.com/", label: "Mirror 1" },
+      { url: "https://thismakeyoulearnsomuchomg.prixtonltd.com/", label: "Mirror 2" },
+      { url: "https://mizumathforrms.hsf.co.za/", label: "Mirror 3" },
+      { url: "https://exam.emili.com/", label: "Mirror 4" },
+      { url: "https://exam.altgothic.com/", label: "Mirror 5" },
+      { url: "https://mizu.math.bumon.ar/", label: "Mirror 6" },
+      { url: "https://mizuclass.jumpingcrab.com/", label: "Mirror 7" },
+      { url: "https://austinisachillguy.eminescusm.ro/", label: "Mirror 8" },
+      { url: "https://mizumathforrms.record-point.com.au/", label: "Mirror 9" }
+    ]
+  },
+  {
+    id: 1, name: "Dodge Proxy", category: "Proxies", embeddable: true,
+    description: "Unblock sites fast with multiple mirror endpoints for maximum reliability.",
+    links: [
+      { url: "https://some.bling.org/", label: "Mirror 1" },
+      { url: "https://bashandfishterminal.privateimport.jp/", label: "Mirror 2" },
+      { url: "https://iwpsy.anchorchain.co.za/", label: "Mirror 3" },
+      { url: "https://jesusisking.autoluc.cl/", label: "Mirror 4" },
+      { url: "https://icu.hosteriafutaleufu.cl/", label: "Mirror 5" },
+      { url: "https://gurt.neikos.com.mx/", label: "Mirror 6" },
+      { url: "https://1337.righes.ch/", label: "Mirror 7" },
+      { url: "https://sybau.alcrb.ru/", label: "Mirror 8" },
+      { url: "https://lmfao.bassmanbenny.com/", label: "Mirror 9" },
+      { url: "https://dwerk.conyser.cl/", label: "Mirror 10" },
+      { url: "https://sdiybt.justanothersite.net/", label: "Mirror 11" },
+      { url: "https://stfu.sagarshrestha1999.com.np/", label: "Mirror 12" },
+      { url: "https://dilpane.strangled.net", label: "Mirror 13" },
+      { url: "https://dogebynirmg.strangled.net", label: "Mirror 14" },
+      { url: "https://dogenirb.strangled.net", label: "Mirror 15" },
+      { url: "https://mandepa.strangled.net", label: "Mirror 16" },
+      { url: "https://nsnvipro.strangled.net", label: "Mirror 17" },
+      { url: "https://bynirbytes.thehomeserver.net", label: "Mirror 18" },
+      { url: "https://dogebnmx.thehomeserver.net", label: "Mirror 19" },
+      { url: "https://mvpero.thehomeserver.net", label: "Mirror 20" },
+      { url: "https://shivamen.thehomeserver.net", label: "Mirror 21" },
+      { url: "https://summerprox.thehomeserver.net", label: "Mirror 22" },
+      { url: "https://ryanchennotgay.trustmi.cl/", label: "Mirror 23" },
+      { url: "https://illegals-in-my-yard.trustmi.cl/", label: "Mirror 24" },
+      { url: "https://doge.myclarevision.com/", label: "Mirror 25" }
+    ]
+  },
+  {
+    id: 13, name: "Utopia Proxy", category: "Proxies", embeddable: true,
+    description: "High-speed web proxy designed for unblocking web content smoothly.",
+    links: [
+      { url: "https://mybad.soon.it/", label: "Primary Mirror" },
+      { url: "https://pupil.learn.stevedewald.com/", label: "Mirror 1" },
+      { url: "https://tutor.skills.bretonmeadowfarm.org/", label: "Mirror 2" },
+      { url: "https://skills.notes.pakla.pl/", label: "Mirror 3" },
+      { url: "https://work.quiz.gamersuk.org/", label: "Mirror 4" },
+      { url: "https://plant.smart.energysemi.com/", label: "Mirror 5" },
+      { url: "https://vyujcfwinj.thetrist.com/", label: "Mirror 6" },
+      { url: "https://a1.asistdoc.ar/", label: "Mirror 7" },
+      { url: "https://freednsafraidorg.mooo.com/", label: "Mirror 8" },
+      { url: "https://dogenirbytes.baselinux.net", label: "Mirror 9" },
+      { url: "https://tenprox.chickenkiller.com", label: "Mirror 10" },
+      { url: "https://nirbytesutopia.serverpit.com", label: "Mirror 11" }
+    ]
+  },
+  {
+    id: 104, name: "Bolt Proxy", category: "Proxies", embeddable: true,
+    description: "Fast multi-endpoint proxy for bypassing web filters.",
+    links: [
+      { url: "https://boltnixe.baselinux.net/", label: "Mirror 1" },
+      { url: "https://clearinxg.baselinux.net", label: "Mirror 2" },
+      { url: "https://hansobe.baselinux.net", label: "Mirror 3" },
+      { url: "https://jambali.baselinux.net", label: "Mirror 4" },
+      { url: "https://kantabolt.baselinux.net", label: "Mirror 5" },
+      { url: "https://nirbsprobolt.chickenkiller.com", label: "Mirror 6" },
+      { url: "https://boletrp.chickenkiller.com", label: "Mirror 7" },
+      { url: "https://clarendi.chickenkiller.com", label: "Mirror 8" },
+      { url: "https://diksedi.chickenkiller.com", label: "Mirror 9" },
+      { url: "https://jankdi.chickenkiller.com", label: "Mirror 10" },
+      { url: "http://ffehzuwacg.3cm.us/", label: "Mirror 11" },
+      { url: "http://redswhyqsl.cartes.cl/", label: "Mirror 12" },
+      { url: "http://hvtcgxbxel.moot.es/", label: "Mirror 13" }
+    ]
+  },
+  {
+    id: 105, name: "Space Proxy", category: "Proxies", embeddable: true,
+    description: "Clean, ultra-fast proxy designed for secure web access.",
+    links: [
+      { url: "https://fnirbspax.chickenkiller.com", label: "Mirror 1" },
+      { url: "https://jankbnir.info.gf", label: "Mirror 2" },
+      { url: "https://nirbspace.info.gf", label: "Mirror 3" },
+      { url: "https://tpxero.info.gf", label: "Mirror 4" },
+      { url: "https://viproxyspace.info.gf", label: "Mirror 5" },
+      { url: "https://nekadei.chickenkiller.com", label: "Mirror 6" },
+      { url: "https://sandepaledi.chickenkiller.com", label: "Mirror 7" },
+      { url: "https://sanokrix.chickenkiller.com", label: "Mirror 8" },
+      { url: "https://sirahabha.chickenkiller.com", label: "Mirror 9" },
+      { url: "https://timelexer.chickenkiller.com", label: "Mirror 10" }
+    ]
+  },
+  {
+    id: 2, name: "Lunar Proxy", category: "Proxies", embeddable: true,
+    description: "Clean and lightweight proxy with a smooth browsing experience.",
+    links: [{ url: "https://apamountainweewooo.apa.cl/", label: "Primary" }]
+  },
+  {
+    id: 3, name: "DaydreamX", category: "Proxies", embeddable: true,
+    description: "Night-themed proxy with a static CDN primary and a backup mirror.",
+    links: [
+      { url: "https://cdn.jsdelivr.net/gh/NightProxy/DD-Static/dist/index.svg", label: "Primary" },
+      { url: "https://learnmore.sujanlama123.com.np/", label: "Backup" }
+    ]
+  },
+  {
+    id: 4, name: "Sapacex", category: "Proxies", embeddable: true,
+    description: "Reliable proxy for accessing blocked content with ease.",
+    links: [{ url: "https://learn.gchospital.com.np/", label: "Primary" }]
+  },
+  {
+    id: 5, name: "Velara", category: "Proxies", embeddable: true,
+    description: "Fast and stylish proxy with an alternate endpoint for uptime.",
+    links: [
+      { url: "https://velara.buzz/", label: "Primary" },
+      { url: "https://ilovelittlekids.buzz/", label: "Mirror" }
+    ]
+  },
+  {
+    id: 6, name: "Rammerhead", category: "Proxies", embeddable: true,
+    description: "Multi-endpoint proxy with high speeds and bypass redundancy.",
+    links: [
+      { url: "https://rammer.nana.pca.inf.br/", label: "Primary" },
+      { url: "https://virtuan4.codeberg.page/", label: "Mirror 1" },
+      { url: "https://hotmoms.zanity.net/", label: "Mirror 2" }
+    ]
+  },
+  {
+    id: 7, name: "Ghost Link", category: "Proxies", embeddable: true,
+    description: "Stealth proxy hosted on Netlify. Stays under the radar.",
+    links: [{ url: "https://scintillating-flan-6b79c4.netlify.app/", label: "Primary" }]
+  },
+  // GAMES
+  {
+    id: 110, name: "Rocket Goal", category: "Games", embeddable: true,
+    description: "Fast-paced physics-based online multiplayer rocket car soccer game.",
+    links: [{ url: "https://rocketgoal.io/", label: "Play" }]
+  },
+  {
+    id: 8, name: "Eaglercraft", category: "Games", embeddable: true,
+    description: "The original browser-based Minecraft 1.5.2 experience. Play in any tab.",
+    links: [{ url: "https://eaglercraft.com/", label: "Official" }]
+  },
+  {
+    id: 9, name: "Modern Client", category: "Games", embeddable: true,
+    description: "Enhanced Eaglercraft client with WebAssembly for smoother performance.",
+    links: [{ url: "https://modernclient.online/wasm/", label: "Play" }]
+  },
+  {
+    id: 10, name: "Tuff Client", category: "Games", embeddable: true,
+    description: "Custom Eaglercraft client hosted on EaglerCraft Hub.",
+    links: [{ url: "https://eaglercrafthub.com/tuff", label: "Play" }]
+  },
+  {
+    id: 11, name: "EaglerCraft Hub", category: "Games", embeddable: true,
+    description: "Central hub for Eaglercraft clients, servers, and resources.",
+    links: [{ url: "https://eaglercrafthub.com/", label: "Visit" }]
+  },
+  {
+    id: 12, name: "Resent Client", category: "Games", embeddable: true,
+    description: "Sleek Eaglercraft client with a modern UI and extra features.",
+    links: [{ url: "https://resent-flax.vercel.app/", label: "Play" }]
+  },
+  {
+    id: 14, name: "Cool Math Games", category: "Games", embeddable: true,
+    description: "Classic unblocked brain-training games, puzzles, and logic challenges.",
+    links: [{ url: "https://www.coolmathgames.com/", label: "Visit" }]
+  },
+  {
+    id: 15, name: "Armor Games", category: "Games", embeddable: true,
+    description: "Massive library of free online browser games, strategy, and RPGs.",
+    links: [{ url: "https://armorgames.com/", label: "Visit" }]
+  },
+  {
+    id: 16, name: "Hooda Math", category: "Games", embeddable: true,
+    description: "Fun math games, logic puzzles, and unblocked arcade titles.",
+    links: [{ url: "https://www.hoodamath.com/", label: "Visit" }]
+  },
+  {
+    id: 17, name: "Unblocked Games G+", category: "Games", embeddable: true,
+    description: "Drive U-7 portal for unblocked HTML5 games and popular apps.",
+    links: [{ url: "https://sites.google.com/view/drive-u-7-home/home", label: "Visit" }]
+  },
+  {
+    id: 18, name: "Classroom 6x", category: "Games", embeddable: true,
+    description: "Fast, reliable hub for popular unblocked games designed for school.",
+    links: [{ url: "https://classroom-6x.io/", label: "Visit" }]
+  },
+  {
+    id: 19, name: "Unblocked Games 76", category: "Games", embeddable: true,
+    description: "Extensive archive of HTML5 games that run directly in your browser.",
+    links: [{ url: "https://unblockedgames76.io/", label: "Visit" }]
+  },
+  {
+    id: 20, name: "Mills Eagles", category: "Games", embeddable: true,
+    description: "Classic Google Blogspot hub featuring dozens of classic unblocked games.",
+    links: [{ url: "https://millseagles.blogspot.com/", label: "Visit" }]
+  },
+  {
+    id: 21, name: "Tyrone's Games", category: "Games", embeddable: true,
+    description: "Collection of unblocked web games optimized for school networks.",
+    links: [{ url: "https://tyronesgames.com/", label: "Visit" }]
+  },
+  {
+    id: 22, name: "Bored Button", category: "Games", embeddable: true,
+    description: "Click the button to be instantly surprised with a random interactive game.",
+    links: [{ url: "https://www.boredbutton.com/", label: "Visit" }]
+  },
+  {
+    id: 23, name: "Crazy Games", category: "Games", embeddable: true,
+    description: "High-quality 3D games, multiplayer titles, and instant browser fun.",
+    links: [{ url: "https://www.crazygames.com/", label: "Visit" }]
+  },
+  {
+    id: 24, name: "DeltaHuber Games", category: "Games", embeddable: true,
+    description: "Custom Google Site platform featuring curated unblocked web games.",
+    links: [{ url: "https://sites.google.com/view/deltahuber/games", label: "Visit" }]
+  },
+  {
+    id: 25, name: "Game Compilation", category: "Games", embeddable: true,
+    description: "Google Site containing a curated list of classical unblocked games.",
+    links: [{ url: "https://sites.google.com/site/thegamecompilation/home", label: "Visit" }]
+  },
+  {
+    id: 26, name: "3kh0 Projects Hub", category: "Games", embeddable: true,
+    description: "Lightweight, open-source hub of games and web apps on GitHub Pages.",
+    links: [{ url: "https://3kh0.github.io/", label: "Visit" }]
+  },
+  {
+    id: 27, name: "Classroom 6x (GS)", category: "Games", embeddable: true,
+    description: "Google Sites mirror version of Classroom 6x for extra reliability.",
+    links: [{ url: "https://sites.google.com/view/classroom6x/home", label: "Visit" }]
+  },
+  {
+    id: 28, name: "Drive U-7 Site", category: "Games", embeddable: true,
+    description: "Official Google Sites portal for Drive U-7 unblocked games.",
+    links: [{ url: "https://sites.google.com/view/drive-u-7-home/home", label: "Visit" }]
+  },
+];
+
+const RELEASE_HISTORY = [
+  {
+    version: "v1.6", isLatest: true,
+    title: "Velaris Cosmic Theme Refactor",
+    changes: [
+      "Unified dark cosmic aesthetic across all pages and modals",
+      "Fixed submission system with full input validation and categorization",
+      "Added ESC key binding to close all popups seamlessly",
+      "Expanded category selector bar for maximum legibility",
+      "Added user registration with persistent account password validation"
+    ]
+  },
+  {
+    version: "v1.5", statusText: "Archived",
+    title: "Multi-Mirror Proxy Expansion",
+    changes: [
+      "Added 20+ fresh Dodge & Bolt proxy mirror fallback domains",
+      "Integrated full-frame embedded browser player for unblocked launchers",
+      "Added live public chat preview"
+    ]
+  },
+  {
+    version: "v1.4", statusText: "Archived",
+    title: "Game Library Overhaul",
+    changes: [
+      "Indexed Eaglercraft clients, Rocket Goal, and 3kh0 project hubs",
+      "Added local storage persistence for user favorites"
+    ]
+  },
+  {
+    version: "v1.0", statusText: "Archived",
+    title: "Initial Random Hub Release",
+    changes: ["Core proxy unblocker aggregator", "Basic URL search filtering"]
+  }
+];
+
+function getDomain(url) {
+  try { return new URL(url).hostname; } catch { return url; }
+}
+
+// ── Lucide SVG strings (inline fallback) ─────────────────────────────────────
+// We'll use text fallbacks where lucide might be slow to load
+
+// ── Modal Portal ─────────────────────────────────────────────────────────────
+function Modal({ open, onClose, children, maxWidth = "440px", skipEsc = false }) {
+  useEffect(() => {
+    if (!open) return;
+    const fn = (e) => { if (e.key === "Escape" && !skipEsc) onClose(); };
+    window.addEventListener("keydown", fn);
+    document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", fn); document.body.style.overflow = ""; };
+  }, [open, onClose, skipEsc]);
+
+  if (!open) return null;
+
+  return ReactDOM.createPortal(
+    h("div", {
+      className: "modal-backdrop",
+      style: { position: "fixed", inset: 0, zIndex: 50, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 },
+      onClick: onClose
+    },
+      h("div", {
+        style: { width: "100%", maxWidth },
+        onClick: e => e.stopPropagation()
+      }, children)
+    ),
+    document.body
+  );
+}
+
+// ── Page Shell ────────────────────────────────────────────────────────────────
+function PageShell({ title, onBack, children }) {
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = ""; };
+  }, []);
+
+  return ReactDOM.createPortal(
+    h("div", { className: "page-overlay" },
+      h("div", {
+        style: {
+          position: "absolute", inset: 0, zIndex: 0, pointerEvents: "none",
+          background: "radial-gradient(circle at 50% 20%, rgba(56,189,248,0.12) 0%, transparent 60%)"
+        }
+      }),
+      h("header", {
+        style: { borderBottom: "1px solid rgba(255,255,255,0.08)", padding: "16px 48px", background: V.glassNavBg, position: "relative", zIndex: 10 }
+      },
+        h("div", { style: { maxWidth: 1024, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between" } },
+          h("h2", { style: { fontWeight: 700, fontSize: 18, color: "white", margin: 0 } }, title),
+          h("button", {
+            onClick: onBack,
+            style: {
+              display: "flex", alignItems: "center", gap: 6,
+              padding: "6px 16px", borderRadius: 999,
+              border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.05)",
+              fontSize: 11, color: "rgba(255,255,255,0.7)", cursor: "pointer"
+            }
+          }, "← Return")
+        )
+      ),
+      h("main", {
+        style: { flex: 1, overflowY: "auto", padding: "32px 48px", position: "relative", zIndex: 10 }
+      },
+        h("div", { style: { maxWidth: 1024, margin: "0 auto" } }, children)
+      )
+    ),
+    document.body
+  );
+}
+
+// ── Item Card ─────────────────────────────────────────────────────────────────
+function ItemCard({ item, isFav, onToggleFav, onEmbed }) {
+  const [hovered, setHovered] = useState(false);
+  return h("div", {
+    className: "item-card",
+    style: { borderColor: hovered ? "rgba(56,189,248,0.3)" : "rgba(255,255,255,0.08)" },
+    onMouseEnter: () => setHovered(true),
+    onMouseLeave: () => setHovered(false)
+  },
+    // Top row
+    h("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 } },
+      h("span", { style: { display: "inline-flex", alignItems: "center", gap: 6, fontSize: 10, fontFamily: "monospace", textTransform: "uppercase", letterSpacing: "0.1em", color: "#34d399" } },
+        h("span", { className: "pulse", style: { width: 6, height: 6, borderRadius: "50%", background: "#34d399", display: "inline-block" } }),
+        "Online"
+      ),
+      h("button", {
+        onClick: () => onToggleFav(item.id),
+        style: { background: "none", border: "none", cursor: "pointer", color: isFav ? "#fbbf24" : "rgba(255,255,255,0.3)", fontSize: 14, padding: 2 }
+      }, isFav ? "★" : "☆")
+    ),
+    h("h3", { style: { fontWeight: 700, color: hovered ? "#38bdf8" : "white", fontSize: 15, marginBottom: 4, transition: "color 0.2s" } }, item.name),
+    h("p", { style: { fontSize: 11, color: "rgba(255,255,255,0.5)", lineHeight: 1.6, marginBottom: 16 } }, item.description),
+
+    // Links
+    h("div", { className: "links-scroll", style: { flex: 1, marginBottom: 16 } },
+      item.links.map((link, i) =>
+        h("a", {
+          key: i, href: link.url, target: "_blank", rel: "noopener noreferrer",
+          className: "link-row", style: { display: "flex", marginBottom: i < item.links.length - 1 ? 4 : 0 }
+        },
+          h("span", { style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, getDomain(link.url)),
+          h("span", { style: { color: "#38bdf8", marginLeft: 8, flexShrink: 0 } }, "↗")
+        )
+      )
+    ),
+
+    // Launch button
+    item.embeddable && h("button", {
+      onClick: () => onEmbed(item),
+      style: {
+        width: "100%", padding: "8px", borderRadius: 12,
+        background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)",
+        color: "#38bdf8", fontSize: 11, fontWeight: 700, cursor: "pointer",
+        transition: "all 0.2s"
+      },
+      onMouseEnter: e => { e.currentTarget.style.borderColor = "rgba(56,189,248,0.3)"; },
+      onMouseLeave: e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"; }
+    }, "Launch in Page")
+  );
+}
+
+// ── Embed Modal ───────────────────────────────────────────────────────────────
+function EmbedModal({ item, onClose }) {
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [escProgress, setEscProgress] = useState(0);
+  const progressRef = useRef(null);
+
+  const startEsc = useCallback(() => {
+    if (!isFullscreen) return;
+    let current = 0;
+    progressRef.current = setInterval(() => {
+      current += 10;
+      setEscProgress(current);
+      if (current >= 100) {
+        clearInterval(progressRef.current);
+        progressRef.current = null;
+        setIsFullscreen(false);
+        setEscProgress(0);
+      }
+    }, 100);
+  }, [isFullscreen]);
+
+  const stopEsc = useCallback(() => {
+    if (progressRef.current) { clearInterval(progressRef.current); progressRef.current = null; }
+    setEscProgress(0);
+  }, []);
+
+  useEffect(() => {
+    const down = (e) => {
+      if (e.key === "Escape") {
+        if (isFullscreen) { if (!progressRef.current) startEsc(); }
+        else onClose();
+      }
+    };
+    const up = (e) => { if (e.key === "Escape" && isFullscreen) stopEsc(); };
+    window.addEventListener("keydown", down);
+    window.addEventListener("keyup", up);
+    return () => { window.removeEventListener("keydown", down); window.removeEventListener("keyup", up); stopEsc(); };
+  }, [isFullscreen, onClose, startEsc, stopEsc]);
+
+  if (!item) return null;
+
+  const wrapStyle = isFullscreen
+    ? { position: "fixed", inset: 0, zIndex: 60, background: V.bg, display: "flex", flexDirection: "column", border: "none" }
+    : { background: V.bg, border: "1px solid rgba(255,255,255,0.08)", borderRadius: 16, overflow: "hidden", display: "flex", flexDirection: "column", height: "75vh" };
+
+  return h(Modal, { open: !!item, onClose, maxWidth: "min(960px, calc(100vw - 2rem))", skipEsc: true },
+    h("div", { style: wrapStyle },
+      isFullscreen && escProgress > 0 && h("div", { className: "esc-progress" },
+        h("span", null, "Hold ESC to exit fullscreen"),
+        h("div", { className: "esc-bar-track" },
+          h("div", { className: "esc-bar-fill", style: { width: `${escProgress}%` } })
+        )
+      ),
+      h("div", {
+        style: {
+          display: "flex", justifyContent: "space-between", alignItems: "center",
+          padding: "12px 14px", borderBottom: "1px solid rgba(255,255,255,0.1)",
+          background: "rgba(255,255,255,0.05)"
+        }
+      },
+        h("span", { style: { fontSize: 13, fontWeight: 700, color: "white" } }, item.name),
+        h("div", { style: { display: "flex", gap: 8 } },
+          h("button", {
+            onClick: () => setIsFullscreen(!isFullscreen),
+            style: { padding: "6px", borderRadius: 8, border: "none", background: "none", color: "rgba(255,255,255,0.7)", cursor: "pointer", fontSize: 16 }
+          }, isFullscreen ? "⊡" : "⊞"),
+          h("button", {
+            onClick: onClose,
+            style: { padding: "6px", borderRadius: 8, border: "none", background: "none", color: "rgba(255,255,255,0.6)", cursor: "pointer", fontSize: 14 }
+          }, "✕")
+        )
+      ),
+      h("iframe", {
+        src: item.links[0]?.url,
+        style: { width: "100%", flex: 1, border: "none" },
+        allowFullScreen: true,
+        title: item.name
+      })
+    )
+  );
+}
+
+// ── Submit Modal ──────────────────────────────────────────────────────────────
+function SubmitModal({ open, onClose }) {
+  const [name, setName] = useState("");
+  const [url, setUrl] = useState("");
+  const [category, setCategory] = useState("Proxies");
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!name || !url) return;
+    setSubmitted(true);
+    setTimeout(() => { setSubmitted(false); setName(""); setUrl(""); onClose(); }, 1800);
+  };
+
+  return h(Modal, { open, onClose },
+    h("div", { className: "modal-box" },
+      h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 } },
+        h("h2", { style: { color: "white", fontSize: 15, fontWeight: 700, margin: 0 } }, "Submit New Link"),
+        h("button", { onClick: onClose, style: { background: "none", border: "none", color: "rgba(255,255,255,0.4)", cursor: "pointer", fontSize: 16 } }, "✕")
+      ),
+      submitted
+        ? h("div", { style: { padding: "32px 0", textAlign: "center" } },
+            h("div", { style: { fontSize: 32, marginBottom: 8 } }, "✅"),
+            h("h3", { style: { color: "white", fontSize: 13, fontWeight: 700, marginBottom: 4 } }, "Submission Sent"),
+            h("p", { style: { color: "rgba(255,255,255,0.5)", fontSize: 11 } }, "Your link proposal has been logged for index review.")
+          )
+        : h("form", { onSubmit: handleSubmit, style: { display: "flex", flexDirection: "column", gap: 14 } },
+            h("div", null,
+              h("label", { style: { fontSize: 10, fontFamily: "monospace", textTransform: "uppercase", letterSpacing: "0.1em", color: "rgba(255,255,255,0.4)", display: "block", marginBottom: 4 } }, "Resource Name"),
+              h("input", { value: name, onChange: e => setName(e.target.value), required: true, className: "form-input", placeholder: "e.g. Stellar Proxy" })
+            ),
+            h("div", null,
+              h("label", { style: { fontSize: 10, fontFamily: "monospace", textTransform: "uppercase", letterSpacing: "0.1em", color: "rgba(255,255,255,0.4)", display: "block", marginBottom: 4 } }, "Primary URL Endpoint"),
+              h("input", { type: "url", value: url, onChange: e => setUrl(e.target.value), required: true, className: "form-input", placeholder: "https://example.com" })
+            ),
+            h("div", null,
+              h("label", { style: { fontSize: 10, fontFamily: "monospace", textTransform: "uppercase", letterSpacing: "0.1em", color: "rgba(255,255,255,0.4)", display: "block", marginBottom: 4 } }, "Category"),
+              h("select", { value: category, onChange: e => setCategory(e.target.value), className: "form-input" },
+                h("option", { value: "Proxies" }, "Proxies"),
+                h("option", { value: "Games" }, "Games")
+              )
+            ),
+            h("button", { type: "submit", className: "btn-white" }, "Submit Link Proposal")
+          )
+    )
+  );
+}
+
+// ── Login Modal ───────────────────────────────────────────────────────────────
+function LoginModal({ open, onClose, onLogin, onSwitchToRegister, registeredUsers }) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setError("");
+    const matched = registeredUsers.find(u => u.email.toLowerCase() === email.trim().toLowerCase());
+    if (!matched) { setError("Account email not registered. Please register first."); return; }
+    if (matched.passwordHash !== password) { setError("Incorrect password for this account."); return; }
+    onLogin({ email: matched.email });
+    onClose();
+  };
+
+  return h(Modal, { open, onClose },
+    h("div", { className: "modal-box" },
+      h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 } },
+        h("div", null,
+          h("h2", { style: { color: "white", fontSize: 15, fontWeight: 700, margin: 0 } }, "Account Login"),
+          h("p", { style: { fontSize: 11, color: "rgba(255,255,255,0.4)", marginTop: 2 } }, "Sign in with your registered account password.")
+        ),
+        h("button", { onClick: onClose, style: { background: "none", border: "none", color: "rgba(255,255,255,0.4)", cursor: "pointer", fontSize: 16 } }, "✕")
+      ),
+      error && h("div", { className: "error-box" }, "⚠ ", error),
+      h("form", { onSubmit: handleSubmit, style: { display: "flex", flexDirection: "column", gap: 14 } },
+        h("div", null,
+          h("label", { style: { fontSize: 10, fontFamily: "monospace", textTransform: "uppercase", letterSpacing: "0.1em", color: "rgba(255,255,255,0.4)", display: "block", marginBottom: 4 } }, "Email"),
+          h("input", { type: "email", value: email, onChange: e => setEmail(e.target.value), required: true, className: "form-input", placeholder: "user@example.com" })
+        ),
+        h("div", null,
+          h("label", { style: { fontSize: 10, fontFamily: "monospace", textTransform: "uppercase", letterSpacing: "0.1em", color: "rgba(255,255,255,0.4)", display: "block", marginBottom: 4 } }, "Password"),
+          h("input", { type: "password", value: password, onChange: e => setPassword(e.target.value), required: true, className: "form-input", placeholder: "••••••••" })
+        ),
+        h("button", { type: "submit", className: "btn-white" }, "Sign In")
+      ),
+      h("div", { style: { marginTop: 16, paddingTop: 12, borderTop: "1px solid rgba(255,255,255,0.1)", textAlign: "center" } },
+        h("p", { style: { fontSize: 11, color: "rgba(255,255,255,0.5)" } },
+          "Don't have an account? ",
+          h("button", { onClick: onSwitchToRegister, style: { background: "none", border: "none", color: "#38bdf8", fontWeight: 700, cursor: "pointer", fontSize: 11 } }, "Register here")
+        )
+      )
+    )
+  );
+}
+
+// ── Register Modal ────────────────────────────────────────────────────────────
+function RegisterModal({ open, onClose, onRegister, onSwitchToLogin, registeredUsers }) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setError("");
+    const cleanEmail = email.trim().toLowerCase();
+    if (registeredUsers.some(u => u.email.toLowerCase() === cleanEmail)) { setError("This email address is already registered."); return; }
+    if (password.length < 4) { setError("Password must be at least 4 characters."); return; }
+    onRegister({ email: cleanEmail, passwordHash: password });
+    onClose();
+  };
+
+  return h(Modal, { open, onClose },
+    h("div", { className: "modal-box" },
+      h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 } },
+        h("div", null,
+          h("h2", { style: { color: "white", fontSize: 15, fontWeight: 700, margin: 0 } }, "Register Account"),
+          h("p", { style: { fontSize: 11, color: "rgba(255,255,255,0.4)", marginTop: 2 } }, "Create a unique email & password key.")
+        ),
+        h("button", { onClick: onClose, style: { background: "none", border: "none", color: "rgba(255,255,255,0.4)", cursor: "pointer", fontSize: 16 } }, "✕")
+      ),
+      error && h("div", { className: "error-box" }, "⚠ ", error),
+      h("form", { onSubmit: handleSubmit, style: { display: "flex", flexDirection: "column", gap: 14 } },
+        h("div", null,
+          h("label", { style: { fontSize: 10, fontFamily: "monospace", textTransform: "uppercase", letterSpacing: "0.1em", color: "rgba(255,255,255,0.4)", display: "block", marginBottom: 4 } }, "Account Email"),
+          h("input", { type: "email", value: email, onChange: e => setEmail(e.target.value), required: true, className: "form-input", placeholder: "you@domain.com" })
+        ),
+        h("div", null,
+          h("label", { style: { fontSize: 10, fontFamily: "monospace", textTransform: "uppercase", letterSpacing: "0.1em", color: "rgba(255,255,255,0.4)", display: "block", marginBottom: 4 } }, "Create Password"),
+          h("input", { type: "password", value: password, onChange: e => setPassword(e.target.value), required: true, className: "form-input", placeholder: "••••••••" })
+        ),
+        h("button", { type: "submit", className: "btn-white", style: { display: "flex", alignItems: "center", justifyContent: "center", gap: 8 } }, "+ Create Registered Account")
+      ),
+      h("div", { style: { marginTop: 16, paddingTop: 12, borderTop: "1px solid rgba(255,255,255,0.1)", textAlign: "center" } },
+        h("p", { style: { fontSize: 11, color: "rgba(255,255,255,0.5)" } },
+          "Already registered? ",
+          h("button", { onClick: onSwitchToLogin, style: { background: "none", border: "none", color: "#38bdf8", fontWeight: 700, cursor: "pointer", fontSize: 11 } }, "Log in here")
+        )
+      )
+    )
+  );
+}
+
+// ── Sub Pages ─────────────────────────────────────────────────────────────────
+function AboutReleasesPage({ onBack }) {
+  return h(PageShell, { title: "About Releases", onBack },
+    h("div", { style: { display: "flex", flexDirection: "column", gap: 16 } },
+      RELEASE_HISTORY.map(rel =>
+        h("div", {
+          key: rel.version,
+          style: {
+            padding: 24, borderRadius: 16,
+            border: `1px solid ${rel.isLatest ? "rgba(56,189,248,0.3)" : "rgba(255,255,255,0.08)"}`,
+            background: rel.isLatest ? "rgba(56,189,248,0.04)" : V.cardBg,
+            backdropFilter: "blur(12px)"
+          }
+        },
+          h("div", { style: { display: "flex", alignItems: "center", gap: 12, marginBottom: 12 } },
+            h("span", { style: { fontFamily: "monospace", fontSize: 13, fontWeight: 700, color: "white" } }, rel.version),
+            rel.isLatest
+              ? h("span", { style: { display: "inline-flex", alignItems: "center", gap: 6, padding: "2px 10px", borderRadius: 999, border: "1px solid rgba(56,189,248,0.4)", background: "rgba(56,189,248,0.1)", color: "#7dd3fc", fontSize: 10, fontFamily: "monospace", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em" } },
+                  h("span", { className: "pulse", style: { width: 6, height: 6, borderRadius: "50%", background: "#38bdf8", display: "inline-block" } }),
+                  "NEWEST RELEASE"
+                )
+              : h("span", { style: { display: "inline-flex", alignItems: "center", gap: 6, padding: "2px 10px", borderRadius: 999, border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.05)", color: "rgba(255,255,255,0.4)", fontSize: 10, fontFamily: "monospace", textTransform: "uppercase", letterSpacing: "0.1em" } },
+                  h("span", { style: { width: 6, height: 6, borderRadius: "50%", background: "rgba(255,255,255,0.3)", display: "inline-block" } }),
+                  rel.statusText || "ARCHIVED"
+                )
+          ),
+          h("h3", { style: { fontSize: 15, fontWeight: 700, color: "white", marginBottom: 12 } }, rel.title),
+          h("ul", { style: { fontSize: 11, color: "rgba(255,255,255,0.6)", paddingLeft: 20, lineHeight: 1.8 } },
+            rel.changes.map((c, i) => h("li", { key: i }, c))
+          )
+        )
+      )
+    )
+  );
+}
+
+function FeaturesPage({ onBack }) {
+  return h(PageShell, { title: "Platform Features", onBack },
+    h("div", {
+      style: { padding: 32, borderRadius: 16, border: "1px solid rgba(255,255,255,0.08)", background: V.cardBg, backdropFilter: "blur(12px)" }
+    },
+      h("div", { style: { width: 40, height: 40, borderRadius: 12, background: "rgba(56,189,248,0.1)", border: "1px solid rgba(56,189,248,0.3)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, marginBottom: 16 } }, "⚡"),
+      h("h3", { style: { fontSize: 17, fontWeight: 700, color: "white", marginBottom: 8 } }, "Update 1.6 Core Infrastructure"),
+      h("p", { style: { fontSize: 11, color: "rgba(255,255,255,0.6)", lineHeight: 1.8 } }, "Ultra-fast multi-endpoint proxies, unblocked full-frame gaming launchers, and integrated community chat operating within a clean frosted-glass deep space aesthetic.")
+    )
+  );
+}
+
+function DownloadPage({ onBack }) {
+  const platforms = [
+    { name: "Windows", note: "Installer package" },
+    { name: "macOS",   note: "Universal build" },
+    { name: "Linux",   note: "AppImage" },
+  ];
+  return h(PageShell, { title: "Download Releases", onBack },
+    h("p", { style: { fontSize: 11, color: "rgba(255,255,255,0.5)", marginBottom: 24 } }, "Official Velaris builds are prepared directly for each platform."),
+    h("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 16 } },
+      platforms.map(p =>
+        h("div", {
+          key: p.name,
+          style: { padding: 20, borderRadius: 16, border: "1px solid rgba(255,255,255,0.08)", background: V.cardBg, backdropFilter: "blur(12px)", display: "flex", flexDirection: "column", gap: 12 }
+        },
+          h("div", { style: { display: "flex", alignItems: "center", gap: 8, color: "#38bdf8" } },
+            h("span", { style: { fontSize: 14 } }, "↓"),
+            h("span", { style: { fontWeight: 700, color: "white", fontSize: 13 } }, p.name)
+          ),
+          h("span", { style: { fontSize: 10, color: "rgba(255,255,255,0.4)", textTransform: "uppercase", letterSpacing: "0.1em" } }, p.note),
+          h("button", {
+            disabled: true,
+            style: {
+              marginTop: 8, padding: "8px", borderRadius: 12,
+              border: "1px solid rgba(56,189,248,0.2)", background: "rgba(56,189,248,0.05)",
+              color: "rgba(56,189,248,0.6)", fontSize: 11, fontWeight: 700,
+              display: "flex", alignItems: "center", justifyContent: "center", gap: 4,
+              cursor: "not-allowed"
+            }
+          }, "⏱ Coming Soon")
+        )
+      )
+    )
+  );
+}
+
+function ChatPage({ user, onBack }) {
+  const messages = [
+    { sender: "System", text: "Welcome to Public Chat! Keep discussion safe and secure.", time: "12:00" },
+    { sender: "Admin",  text: "Proxies updated for Update 1.6. Enjoy continuous uptime!", time: "12:02" },
+    { sender: "Test1",  text: "Hey anyone here testing out Velaris 1.6?",                 time: "12:05" },
+    { sender: "Test2",  text: "Yeah, the new dark style and proxy links are running great.", time: "12:06" },
+  ];
+  return h(PageShell, { title: "Public Chat", onBack },
+    h("div", {
+      style: { marginBottom: 16, padding: 16, borderRadius: 16, border: "1px solid rgba(251,191,36,0.3)", background: "rgba(251,191,36,0.1)", display: "flex", alignItems: "center", gap: 12 }
+    },
+      h("span", { style: { fontSize: 18, color: "#fbbf24" } }, "⚠"),
+      h("div", null,
+        h("h4", { style: { fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#fbbf24", margin: 0 } }, "Preview Mode"),
+        h("p", { style: { fontSize: 11, color: "rgba(255,255,255,0.6)", marginTop: 2 } }, "Live sync is currently in read-only preview.")
+      )
+    ),
+    h("div", {
+      style: { display: "flex", flexDirection: "column", height: "60vh", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 16, overflow: "hidden", backdropFilter: "blur(12px)", background: V.cardBg }
+    },
+      h("div", { style: { padding: "12px 16px", borderBottom: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.05)", display: "flex", alignItems: "center", justifyContent: "space-between" } },
+        h("span", { style: { fontSize: 11, fontWeight: 700, color: "white", display: "flex", alignItems: "center", gap: 8 } },
+          h("span", { className: "pulse", style: { width: 8, height: 8, borderRadius: "50%", background: "#38bdf8", display: "inline-block" } }),
+          "Live Global Channel"
+        ),
+        h("span", { style: { fontSize: 10, color: "rgba(255,255,255,0.4)" } }, "User: ", user ? user.email : "Guest")
+      ),
+      h("div", { style: { flex: 1, padding: 16, overflowY: "auto", display: "flex", flexDirection: "column", gap: 12 } },
+        messages.map((m, i) =>
+          h("div", { key: i, style: { padding: 8, borderRadius: 12, background: "rgba(255,255,255,0.02)" } },
+            h("div", { style: { display: "flex", alignItems: "center", gap: 8, marginBottom: 4 } },
+              h("span", { style: { fontWeight: 700, color: "#38bdf8", fontSize: 11 } }, m.sender),
+              h("span", { style: { fontSize: 10, color: "rgba(255,255,255,0.3)" } }, m.time)
+            ),
+            h("p", { style: { fontSize: 11, color: "rgba(255,255,255,0.8)", margin: 0 } }, m.text)
+          )
+        )
+      ),
+      h("div", { style: { padding: 12, borderTop: "1px solid rgba(255,255,255,0.1)", display: "flex", gap: 8 } },
+        h("input", {
+          disabled: true,
+          placeholder: "Messaging temporarily disabled in preview...",
+          style: { flex: 1, padding: "8px 16px", fontSize: 11, borderRadius: 12, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.4)", cursor: "not-allowed", fontFamily: "inherit" }
+        }),
+        h("button", {
+          disabled: true,
+          style: { padding: "8px 16px", borderRadius: 12, background: "rgba(255,255,255,0.1)", border: "none", color: "rgba(255,255,255,0.4)", fontSize: 11, fontWeight: 700, cursor: "not-allowed" }
+        }, "Send")
+      )
+    )
+  );
+}
+
+// ── Main App ──────────────────────────────────────────────────────────────────
+function App() {
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [query, setQuery]       = useState("");
+  const [submitOpen, setSubmitOpen] = useState(false);
+  const [loginOpen, setLoginOpen]   = useState(false);
+  const [registerOpen, setRegisterOpen] = useState(false);
+  const [user, setUser]         = useState(null);
+  const [embedItem, setEmbedItem]   = useState(null);
+  const [pageView, setPageView] = useState("home");
+  const searchRef = useRef(null);
+  const topRef    = useRef(null);
+
+  const [registeredUsers, setRegisteredUsers] = useState(() => {
+    try {
+      const s = localStorage.getItem("rh-users");
+      return s ? JSON.parse(s) : [{ email: "demo@gmail.com", passwordHash: "password123" }];
+    } catch { return [{ email: "demo@gmail.com", passwordHash: "password123" }]; }
+  });
+  useEffect(() => { localStorage.setItem("rh-users", JSON.stringify(registeredUsers)); }, [registeredUsers]);
+
+  const [favorites, setFavorites] = useState(() => {
+    try { const s = localStorage.getItem("rh-favs"); return s ? JSON.parse(s) : []; } catch { return []; }
+  });
+  useEffect(() => { localStorage.setItem("rh-favs", JSON.stringify(favorites)); }, [favorites]);
+
+  const toggleFav = useCallback((id) => {
+    setFavorites(p => p.includes(id) ? p.filter(f => f !== id) : [...p, id]);
+  }, []);
+
+  const goHome = useCallback(() => {
+    setPageView("home");
+    setSubmitOpen(false); setLoginOpen(false); setRegisterOpen(false);
+    window.history.pushState({}, "", "/");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  const handleNavigateView = useCallback((view) => {
+    if (view === "chat" && !user) { setLoginOpen(true); return; }
+    setPageView(view);
+    const routes = { home: "/", download: "/download", features: "/features", "about-releases": "/about-releases", chat: "/chat" };
+    window.history.pushState({}, "", routes[view] || "/");
+  }, [user]);
+
+  const handleCategorySelect = useCallback((cat) => {
+    setActiveCategory(cat);
+    const routes = { Games: "/games", Proxies: "/proxies" };
+    window.history.pushState({}, "", routes[cat] || "/");
+  }, []);
+
+  // Browser back/forward
+  useEffect(() => {
+    const onPop = () => {
+      const path = window.location.pathname.toLowerCase();
+      setSubmitOpen(false); setLoginOpen(false); setRegisterOpen(false);
+      if (path === "/download") setPageView("download");
+      else if (path === "/features") setPageView("features");
+      else if (path === "/about-releases") setPageView("about-releases");
+      else if (path === "/chat") setPageView("chat");
+      else {
+        setPageView("home");
+        if (path === "/games") setActiveCategory("Games");
+        else if (path === "/proxies") setActiveCategory("Proxies");
+        else setActiveCategory("All");
+      }
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  // Slash focuses search
+  useEffect(() => {
+    const fn = (e) => {
+      if (e.key === "/" && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) {
+        e.preventDefault(); searchRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", fn);
+    return () => window.removeEventListener("keydown", fn);
+  }, []);
+
+  const filtered = useMemo(() => {
+    return ALL_ITEMS.filter(item => {
+      if (activeCategory === "Favorites") return favorites.includes(item.id);
+      const matchCat = activeCategory === "All" || item.category === activeCategory;
+      const q = query.toLowerCase();
+      const matchQ = !q || item.name.toLowerCase().includes(q)
+        || item.description.toLowerCase().includes(q)
+        || item.links.some(l => l.url.toLowerCase().includes(q));
+      return matchCat && matchQ;
+    });
+  }, [activeCategory, query, favorites]);
+
+  const showSections = activeCategory === "All" || activeCategory === "Favorites";
+  const sections = ["Proxies", "Games"];
+  const CATS = ["All", "Proxies", "Games", "Favorites"];
+
+  return h("div", {
+    ref: topRef,
+    style: { minHeight: "100vh", color: "white", fontFamily: "Inter, sans-serif", display: "flex", flexDirection: "column", position: "relative", background: V.bg }
+  },
+    // Cosmic glow
+    h("div", {
+      style: {
+        pointerEvents: "none", position: "fixed", inset: 0, zIndex: 0,
+        background: "radial-gradient(circle at 50% 20%, rgba(56,189,248,0.15) 0%, rgba(59,130,246,0.05) 35%, transparent 70%), radial-gradient(circle at 50% 0%, rgba(147,51,234,0.08) 0%, transparent 50%)"
+      }
+    }),
+
+    // ── HEADER ──
+    h("header", {
+      style: { position: "fixed", top: 24, left: 0, right: 0, zIndex: 30, display: "flex", justifyContent: "center", padding: "0 16px" }
+    },
+      h("nav", {
+        className: "glass-nav",
+        style: {
+          display: "flex", alignItems: "center", gap: 8, padding: "10px 20px",
+          borderRadius: 999, border: "1px solid rgba(255,255,255,0.08)",
+          boxShadow: "0 10px 30px -10px rgba(0,0,0,0.8), 0 0 20px 0 rgba(56,189,248,0.1)",
+          flexWrap: "wrap", justifyContent: "center"
+        }
+      },
+        // Logo
+        h("button", {
+          onClick: goHome,
+          style: { padding: "6px 12px", background: "none", border: "none", cursor: "pointer", fontFamily: "monospace", fontWeight: 700, fontSize: 13, letterSpacing: "-0.03em", color: "white", display: "flex", alignItems: "center", gap: 8 }
+        },
+          h("span", { className: "pulse", style: { width: 10, height: 10, borderRadius: "50%", background: "#38bdf8", display: "inline-block" } }),
+          "RANDOM", h("span", { style: { color: "#38bdf8" } }, "HUB")
+        ),
+
+        // Nav links
+        ...["Download","Features","Releases"].map(label => {
+          const viewKey = label === "Releases" ? "about-releases" : label.toLowerCase();
+          return h("button", { key: label, className: "nav-btn", onClick: () => handleNavigateView(viewKey) }, label);
+        }),
+
+        h("button", { className: "nav-btn", onClick: () => handleNavigateView("chat") },
+          "💬 Chat"
+        ),
+
+        // User / Login
+        user
+          ? h("div", { style: { display: "flex", alignItems: "center", gap: 8, padding: "6px 14px", borderRadius: 999, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", fontFamily: "monospace", fontSize: 11 } },
+              h("span", { style: { width: 6, height: 6, borderRadius: "50%", background: "#34d399", display: "inline-block" } }),
+              h("span", null, user.email.split("@")[0]),
+              h("button", { onClick: () => setUser(null), style: { marginLeft: 4, background: "none", border: "none", color: "rgba(255,255,255,0.5)", cursor: "pointer", fontSize: 9, textTransform: "uppercase" } }, "Exit")
+            )
+          : h("button", { className: "nav-btn", onClick: () => setLoginOpen(true) }, "Login"),
+
+        // Submit CTA
+        h("button", {
+          onClick: () => setSubmitOpen(true),
+          style: { marginLeft: 4, padding: "6px 16px", borderRadius: 999, background: "white", color: "black", fontWeight: 700, fontSize: 11, border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: 4, boxShadow: "0 2px 8px rgba(0,0,0,0.3)", transition: "transform 0.15s" },
+          onMouseEnter: e => e.currentTarget.style.transform = "scale(1.04)",
+          onMouseLeave: e => e.currentTarget.style.transform = "scale(1)"
+        }, "+ Submit")
+      )
+    ),
+
+    // ── HERO ──
+    h("div", { style: { paddingTop: 128, paddingBottom: 24, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: "128px 16px 24px", position: "relative", zIndex: 10 } },
+      h("div", { style: { marginBottom: 16, display: "inline-flex", alignItems: "center", gap: 8, padding: "4px 12px", borderRadius: 999, border: "1px solid rgba(56,189,248,0.3)", background: "rgba(56,189,248,0.1)", color: "#7dd3fc", fontSize: 10, fontFamily: "monospace", letterSpacing: "0.2em", textTransform: "uppercase" } },
+        h("span", { className: "pulse", style: { width: 6, height: 6, borderRadius: "50%", background: "#38bdf8", display: "inline-block" } }),
+        "UPDATE 1.6 LIVE"
+      ),
+      h("h1", { style: { fontSize: "clamp(36px, 8vw, 64px)", fontWeight: 900, color: "white", letterSpacing: "-0.04em", marginBottom: 8, lineHeight: 1.1 } },
+        "Random Hub", h("span", { style: { color: "#38bdf8" } }, ".")
+      ),
+      h("p", { style: { fontSize: "clamp(12px, 2vw, 14px)", color: "rgba(255,255,255,0.5)", maxWidth: 400 } },
+        "Forged in starlight. Your essential gateway for unblocked proxy networks and web games."
+      )
+    ),
+
+    // ── CONTROLS ──
+    h("div", { style: { padding: "0 24px 24px", position: "relative", zIndex: 10 } },
+      h("div", {
+        className: "glass-nav",
+        style: {
+          maxWidth: 1024, margin: "0 auto",
+          display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", justifyContent: "space-between",
+          padding: 14, borderRadius: 18, border: "1px solid rgba(255,255,255,0.08)"
+        }
+      },
+        // Category pills
+        h("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } },
+          CATS.map(cat =>
+            h("button", {
+              key: cat,
+              className: `cat-pill${activeCategory === cat ? " active" : ""}`,
+              onClick: () => handleCategorySelect(cat)
+            }, cat === "Favorites" ? "★ Favs" : cat)
+          )
+        ),
+        // Search
+        h("div", { style: { position: "relative", width: 256 } },
+          h("span", { style: { position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "rgba(255,255,255,0.3)", fontSize: 12 } }, "🔍"),
+          h("input", {
+            ref: searchRef,
+            value: query,
+            onChange: e => setQuery(e.target.value),
+            placeholder: "",
+            style: {
+              width: "100%", paddingLeft: 36, paddingRight: query ? 32 : 14, paddingTop: 8, paddingBottom: 8,
+              borderRadius: 999, fontSize: 11, background: "rgba(255,255,255,0.03)",
+              border: "1px solid rgba(255,255,255,0.08)", color: "white", fontFamily: "inherit"
+            }
+          }),
+          query && h("button", {
+            onClick: () => setQuery(""),
+            style: { position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", color: "rgba(255,255,255,0.4)", cursor: "pointer", fontSize: 12 }
+          }, "✕")
+        )
+      )
+    ),
+
+    // ── MAIN GRID ──
+    h("main", { style: { padding: "16px 24px", flex: 1, position: "relative", zIndex: 10 } },
+      h("div", { style: { maxWidth: 1024, margin: "0 auto" } },
+        filtered.length === 0
+          ? h("div", { style: { padding: "96px 0", textAlign: "center" } },
+              h("p", { style: { fontFamily: "monospace", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.2em", color: "rgba(255,255,255,0.3)" } }, "no results found")
+            )
+          : showSections
+            ? sections.map(section => {
+                const items = filtered.filter(i => i.category === section);
+                if (!items.length) return null;
+                return h("div", { key: section, style: { marginBottom: 40 } },
+                  h("div", { className: "section-divider" },
+                    h("span", { style: { color: "#38bdf8", fontSize: 13 } }, section === "Proxies" ? "🔗" : "🎲"),
+                    h("span", { style: { fontFamily: "monospace", fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "#38bdf8" } }, section),
+                    h("div", { style: { flex: 1, height: 1, background: "linear-gradient(to right, rgba(56,189,248,0.2), transparent)" } }),
+                    h("span", { style: { fontFamily: "monospace", fontSize: 11, color: "rgba(255,255,255,0.3)" } }, items.length)
+                  ),
+                  h("div", {
+                    style: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 16 }
+                  },
+                    items.map(item =>
+                      h(ItemCard, { key: item.id, item, isFav: favorites.includes(item.id), onToggleFav: toggleFav, onEmbed: setEmbedItem })
+                    )
+                  )
+                );
+              })
+            : h("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 16 } },
+                filtered.map(item =>
+                  h(ItemCard, { key: item.id, item, isFav: favorites.includes(item.id), onToggleFav: toggleFav, onEmbed: setEmbedItem })
+                )
+              )
+      )
+    ),
+
+    // ── FOOTER ──
+    h("footer", {
+      style: { position: "relative", zIndex: 10, borderTop: "1px solid rgba(255,255,255,0.1)", padding: "48px 24px 32px", marginTop: 64, backdropFilter: "blur(12px)" }
+    },
+      h("div", { style: { maxWidth: 1024, margin: "0 auto", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 16 } },
+        h("button", { onClick: goHome, style: { background: "none", border: "none", cursor: "pointer", fontFamily: "monospace", fontWeight: 700, fontSize: 18, color: "white" } },
+          "RANDOM", h("span", { style: { color: "#38bdf8" } }, "HUB")
+        ),
+        h("nav", { style: { display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 24, fontSize: 11, color: "rgba(255,255,255,0.5)" } },
+          [
+            { label: "Download", fn: () => handleNavigateView("download") },
+            { label: "Browse",   fn: goHome },
+            { label: "Chat",     fn: () => handleNavigateView("chat") },
+            { label: "Features", fn: () => handleNavigateView("features") },
+            { label: "About Releases", fn: () => handleNavigateView("about-releases") },
+          ].map(l => h("button", {
+            key: l.label, onClick: l.fn,
+            style: { background: "none", border: "none", color: "rgba(255,255,255,0.5)", cursor: "pointer", fontSize: 11, transition: "color 0.2s" },
+            onMouseEnter: e => e.currentTarget.style.color = "#38bdf8",
+            onMouseLeave: e => e.currentTarget.style.color = "rgba(255,255,255,0.5)"
+          }, l.label))
+        ),
+        h("div", { style: { display: "flex", alignItems: "center", gap: 12 } },
+          h("a", {
+            href: "https://discord.gg/", target: "_blank", rel: "noopener noreferrer",
+            style: { padding: "8px 12px", borderRadius: 999, border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.05)", color: "rgba(255,255,255,0.7)", fontSize: 11, textDecoration: "none", display: "flex", alignItems: "center", gap: 6, transition: "all 0.2s" },
+            onMouseEnter: e => { e.currentTarget.style.background = "rgba(56,189,248,0.1)"; e.currentTarget.style.borderColor = "rgba(56,189,248,0.3)"; e.currentTarget.style.color = "#38bdf8"; },
+            onMouseLeave: e => { e.currentTarget.style.background = "rgba(255,255,255,0.05)"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"; e.currentTarget.style.color = "rgba(255,255,255,0.7)"; }
+          }, "💬 Discord"),
+          h("a", {
+            href: "https://github.com/", target: "_blank", rel: "noopener noreferrer",
+            style: { padding: "8px 12px", borderRadius: 999, border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.05)", color: "rgba(255,255,255,0.7)", fontSize: 11, textDecoration: "none", display: "flex", alignItems: "center", gap: 6, transition: "all 0.2s" },
+            onMouseEnter: e => { e.currentTarget.style.background = "rgba(56,189,248,0.1)"; e.currentTarget.style.borderColor = "rgba(56,189,248,0.3)"; e.currentTarget.style.color = "#38bdf8"; },
+            onMouseLeave: e => { e.currentTarget.style.background = "rgba(255,255,255,0.05)"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"; e.currentTarget.style.color = "rgba(255,255,255,0.7)"; }
+          }, "⌥ GitHub")
+        ),
+        h("p", { style: { fontSize: 10, color: "rgba(255,255,255,0.3)", marginTop: 4 } }, "Velaris Update 1.6 Unified Aesthetic")
+      )
+    ),
+
+    // ── SUB PAGES ──
+    pageView === "download"       && h(DownloadPage,       { onBack: goHome }),
+    pageView === "features"       && h(FeaturesPage,       { onBack: goHome }),
+    pageView === "about-releases" && h(AboutReleasesPage,  { onBack: goHome }),
+    pageView === "chat"           && h(ChatPage,           { user, onBack: goHome }),
+
+    // ── MODALS ──
+    h(SubmitModal, { open: submitOpen, onClose: () => setSubmitOpen(false) }),
+    h(LoginModal, {
+      open: loginOpen,
+      onClose: () => setLoginOpen(false),
+      onLogin: u => setUser(u),
+      onSwitchToRegister: () => { setLoginOpen(false); setRegisterOpen(true); },
+      registeredUsers
+    }),
+    h(RegisterModal, {
+      open: registerOpen,
+      onClose: () => setRegisterOpen(false),
+      onRegister: u => { setRegisteredUsers(prev => [...prev, u]); setUser({ email: u.email }); },
+      onSwitchToLogin: () => { setRegisterOpen(false); setLoginOpen(true); },
+      registeredUsers
+    }),
+    h(EmbedModal, { item: embedItem, onClose: () => setEmbedItem(null) })
+  );
+}
+
+// Boot
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(h(App, null));
+</script>
+</body>
+</html>
